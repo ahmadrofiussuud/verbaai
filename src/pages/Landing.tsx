@@ -765,7 +765,6 @@ export const Landing: React.FC = () => {
 
           <div className="border-t border-gray-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-3">
             <p className="text-xs text-gray-600 font-body">© 2026 VerbaAI. Dibuat dengan ❤️ untuk mahasiswa Indonesia.</p>
-            <p className="text-xs text-gray-600 font-body">Powered by Claude AI (Anthropic)</p>
           </div>
         </div>
       </footer>
