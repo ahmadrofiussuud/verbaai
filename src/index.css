@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Brand Colors */
+  --color-brand-primary:    #6C5CE7;   /* Purple — main brand */
+  --color-brand-light:      #A29BFE;   /* Purple light */
+  --color-brand-xlight:     #EEEDfE;   /* Purple bg tint */
+  --color-brand-dark:       #4834D4;   /* Purple dark/hover */
+
+  /* Semantic Colors */
+  --color-success:          #00B894;
+  --color-success-light:    #E1F5EE;
+  --color-warning:          #FDCB6E;
+  --color-warning-light:    #FFF8E7;
+  --color-danger:           #E17055;
+  --color-danger-light:     #FAECE7;
+  --color-info:             #74B9FF;
+  --color-info-light:       #E6F3FF;
+
+  /* Neutral Colors */
+  --color-gray-50:          #F8F7FF;   /* Page background */
+  --color-gray-100:         #F1F0F9;   /* Card surface */
+  --color-gray-200:         #E4E2F5;   /* Border */
+  --color-gray-400:         #9B98B8;   /* Placeholder */
+  --color-gray-600:         #6B6890;   /* Secondary text */
+  --color-gray-900:         #1A1733;   /* Primary text */
+
+  /* XP/Gamification */
+  --color-xp:               #FDCB6E;
+  --color-level:            #6C5CE7;
+
+  /* Typography Scale */
+  --font-display:  'Plus Jakarta Sans', sans-serif;
+  --font-body:     'Inter', sans-serif;
+
+  /* Border Radius */
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-full: 9999px;
+
+  /* Elevation (Shadow) */
+  --shadow-sm:  0 1px 3px rgba(108,92,231,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md:  0 4px 12px rgba(108,92,231,0.12), 0 2px 4px rgba(0,0,0,0.08);
+  --shadow-lg:  0 8px 24px rgba(108,92,231,0.16), 0 4px 8px rgba(0,0,0,0.10);
+  --shadow-xl:  0 16px 48px rgba(108,92,231,0.20), 0 8px 16px rgba(0,0,0,0.12);
+
+  /* Motion Tokens */
+  --ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);   /* Bouncy CTAs */
+  --ease-smooth:  cubic-bezier(0.4, 0, 0.2, 1);         /* Transitions */
+  --ease-enter:   cubic-bezier(0, 0, 0.2, 1);            /* Slide in */
+  --ease-exit:    cubic-bezier(0.4, 0, 1, 1);            /* Slide out */
+
+  --duration-fast:   150ms;
+  --duration-base:   250ms;
+  --duration-slow:   400ms;
+  --duration-xslow:  600ms;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-gray-50);
+    color: var(--color-gray-900);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    color: var(--color-gray-900);
+    font-weight: 700;
+  }
+}
+
+/* Custom Scrollbar for Notion-like clean layout */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-gray-200);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gray-400);
+}
+
+/* Text Selection */
+::selection {
+  background-color: var(--color-brand-xlight);
+  color: var(--color-brand-dark);
+}
+
+/* Animations helper utilities */
+@media (prefers-reduced-motion: no-preference) {
+  .animate-shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.6) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite linear;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}

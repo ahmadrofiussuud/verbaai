@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String           @id @default(cuid())
+  email       String           @unique
+  name        String
+  avatar_url  String?
+  level       Int              @default(1)
+  total_xp    Int              @default(0)
+  created_at  DateTime         @default(now())
+  
+  sessions    WritingSession[]
+  daily_logs  DailyLog[]
+}
+
+model WritingSession {
+  id             String      @id @default(cuid())
+  user_id        String
+  mode           WritingMode
+  original_text  String      @db.Text
+  word_count     Int
+  char_count     Int
+  overall_score  Int
+  scores         Json        // {kata_baku, ejaan, struktur, ide, kohesi, keterbacaan}
+  feedback       Json        // full AI response JSON
+  xp_earned      Int
+  created_at     DateTime    @default(now())
+  
+  user           User        @relation(fields: [user_id], references: [id])
+}
+
+model DailyLog {
+  id             String   @id @default(cuid())
+  user_id        String
+  date           DateTime @db.Date
+  challenges_done Int     @default(0)
+  xp_earned      Int      @default(0)
+  streak_day     Int
+  
+  user           User     @relation(fields: [user_id], references: [id])
+  
+  @@unique([user_id, date])
+}
+
+enum WritingMode {
+  ESAI
+  ARTIKEL_OPINI
+  TEKS_ARGUMENTASI
+  LAPORAN
+  CERITA_PENDEK
+}
